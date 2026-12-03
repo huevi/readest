@@ -39,6 +39,23 @@ describe('TTS play/pause shortcut', () => {
   });
 });
 
+describe('Read Aloud Selection shortcut', () => {
+  it('supports Option–Escape on macOS and keeps Ctrl+R on other platforms', async () => {
+    const userAgent = vi.spyOn(navigator, 'userAgent', 'get');
+    try {
+      vi.resetModules();
+      userAgent.mockReturnValue('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)');
+      expect((await getDefaults()).onReadAloudSelection.keys).toContain('opt+Escape');
+      vi.resetModules();
+      userAgent.mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
+      expect((await getDefaults()).onReadAloudSelection.keys).toEqual(['ctrl+r', 'cmd+r']);
+    } finally {
+      userAgent.mockRestore();
+      vi.resetModules();
+    }
+  });
+});
+
 describe('TTS navigation shortcuts', () => {
   it('should have onTTSGoNextSentence shortcut with ctrl+] and cmd+]', async () => {
     const shortcuts = await getDefaults();

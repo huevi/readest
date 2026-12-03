@@ -1,4 +1,4 @@
-import { stubTranslation as _ } from '@/utils/misc';
+import { getOSPlatform, stubTranslation as _ } from '@/utils/misc';
 import { filterPlatformKeys, MEDIA_HIGHLIGHT_KEY, normalizeShortcut } from '@/utils/shortcutKeys';
 
 export type ShortcutEntry = {
@@ -144,7 +144,10 @@ const DEFAULT_SHORTCUTS = {
     section: 'Selection',
   },
   onReadAloudSelection: {
-    keys: ['ctrl+r', 'cmd+r'],
+    keys:
+      typeof navigator !== 'undefined' && getOSPlatform() === 'macos'
+        ? ['ctrl+r', 'cmd+r', 'opt+Escape']
+        : ['ctrl+r', 'cmd+r'],
     description: _('Read Aloud Selection'),
     section: 'Selection',
   },
