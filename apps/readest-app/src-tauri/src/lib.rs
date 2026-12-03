@@ -702,6 +702,8 @@ pub fn run() {
             pdf_parser::parse_pdf_metadata,
             pdf_parser::render_pdf_cover,
             #[cfg(target_os = "macos")]
+            macos::pdf_ocr::recognize_pdf_image,
+            #[cfg(target_os = "macos")]
             macos::safari_auth::auth_with_safari,
             #[cfg(target_os = "macos")]
             macos::apple_auth::start_apple_sign_in,

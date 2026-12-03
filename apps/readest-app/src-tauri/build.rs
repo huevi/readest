@@ -10,6 +10,16 @@ fn main() {
     if target_os == "windows" {
         build_windows_thumbnail();
     }
+    if target_os == "macos" {
+        println!("cargo:rerun-if-changed=src/macos/pdf_ocr.m");
+        cc::Build::new()
+            .file("src/macos/pdf_ocr.m")
+            .flag("-fobjc-arc")
+            .compile("readest_pdf_ocr");
+        for framework in ["CoreGraphics", "Foundation", "ImageIO", "Vision"] {
+            println!("cargo:rustc-link-lib=framework={framework}");
+        }
+    }
     if target_os == "android" {
         // The APK ships the library stripped (see gen/android/app/build.gradle.kts),
         // so Sentry symbolicates Rust panics from the debug files CI uploads. It
@@ -57,6 +67,7 @@ fn main() {
             "extract_mobi_cover_full",
             "parse_pdf_metadata",
             "render_pdf_cover",
+            "recognize_pdf_image",
             "auth_with_safari",
             "start_apple_sign_in",
             "set_traffic_lights",

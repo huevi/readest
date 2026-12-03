@@ -7,6 +7,7 @@ import {
   getDirection,
   getPageProgressionRTL,
 } from '@/libs/document';
+import { PDF_LIVE_TEXT_READY } from '@/libs/pdfLiveText';
 import { BOOK_IDS_SEPARATOR } from '@/services/constants';
 import { BookConfig, PageInfo, ViewSettings } from '@/types/book';
 import { FoliateView, wrappedFoliateView } from '@/types/view';
@@ -794,6 +795,19 @@ const FoliateViewer: React.FC<{
         // and then used by useMouseEvent and useTouchEvent
         // and more gesture events can be detected in the iframeEventHandlers
         detail.doc.isEventListenersAdded = true;
+        if (bookData.book?.format === 'PDF') {
+          detail.doc.addEventListener(PDF_LIVE_TEXT_READY, () => {
+            const view = viewRef.current;
+            const current = view?.renderer
+              .getContents()
+              .find((item) => item.index === detail.index);
+            if (current?.doc === detail.doc) {
+              view?.dispatchEvent(
+                new CustomEvent('create-overlay', { detail: { index: detail.index } }),
+              );
+            }
+          });
+        }
         detail.doc.addEventListener('keydown', handleKeydown.bind(null, bookKey));
         detail.doc.addEventListener('keyup', handleKeyup.bind(null, bookKey));
         detail.doc.addEventListener('mousedown', handleMousedown.bind(null, bookKey));

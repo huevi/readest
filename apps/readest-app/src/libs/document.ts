@@ -1,3 +1,5 @@
+import { isTauri } from '@tauri-apps/api/core';
+import { type as osType } from '@tauri-apps/plugin-os';
 import { BookFormat } from '@/types/book';
 import { Collection, Contributor, Identifier, LanguageMap } from '@/utils/book';
 import { configureZip } from '@/utils/zip';
@@ -687,7 +689,13 @@ export class DocumentLoader {
       } else if (await this.isPDF()) {
         await configurePDFWorker();
         const { makePDF } = await import('foliate-js/pdf.js');
-        book = await makePDF(this.file);
+        const pdf = await makePDF(this.file);
+        if (isTauri() && osType() === 'macos') {
+          const { enablePdfLiveText } = await import('@/libs/pdfLiveText');
+          // foliate-js fills in PDF sections after constructing the book object.
+          enablePdfLiveText(pdf as unknown as Parameters<typeof enablePdfLiveText>[0]);
+        }
+        book = pdf;
         format = 'PDF';
       } else if (await (await import('foliate-js/mobi.js')).isMOBI(this.file)) {
         const fflate = await import('foliate-js/vendor/fflate.js');

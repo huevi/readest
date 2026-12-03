@@ -10,6 +10,7 @@ dependencies = [
  "base64 0.22.1",
  "block",
  "bytes",
+ "cc",
  "cocoa 0.25.0",
  "discord-rich-presence",
  "dispatch2",

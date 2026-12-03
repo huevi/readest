@@ -236,6 +236,7 @@
     "allow-extract-mobi-cover-full",
     "allow-parse-pdf-metadata",
     "allow-render-pdf-cover",
+    "allow-recognize-pdf-image",
     "allow-auth-with-safari",
     "allow-start-apple-sign-in",
     "allow-set-traffic-lights",

@@ -34,6 +34,7 @@ webdriver = ["tauri-plugin-webdriver"]
 devtools = ["tauri/devtools", "tauri-runtime-cef?/devtools"]
 
 [build-dependencies]
+cc = "1"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
@@ -190,6 +191,7 @@ tauri-plugin-sentry = { version = "0.5", default-features = false }
 
 [target."cfg(target_os = \"macos\")".dependencies]
 rand = "0.8"
+libc = "0.2"
 cocoa = "0.25"
 objc = "0.2.7"
 objc-foundation = "0.1.1"
