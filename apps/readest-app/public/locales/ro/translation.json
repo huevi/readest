@@ -479,7 +479,6 @@
   "Resize Notebook": "Redimensionează carnețelul",
   "Excerpts": "Extrase",
   "AI": "AI",
-  "Add your notes here...": "Adaugă notele tale aici...",
   "Page {{number}}": "Pagina {{number}}",
   "Previous Paragraph": "Paragraful precedent",
   "Loading": "Se încarcă",
@@ -1992,7 +1991,6 @@
   "Add Note": "Adăugați notă",
   "No Matching Annotations": "Nicio adnotare potrivită",
   "Reader": "Vizualizare de lectură",
-  "Search excerpts...": "Căutați extrase...",
   "Copy Link": "Copiază linkul",
   "Copy link to text after selection": "Copiază linkul către text după selecție",
   "Remaining Time": "Timp rămas",
@@ -3191,5 +3189,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray citește întreaga carte, inclusiv spoilerele.",
   "Spoiler-Free": "Fără spoilere",
   "Separator": "Separator",
-  "Book Language": "Limba cărții"
+  "Book Language": "Limba cărții",
+  "Failed to refresh cover": "Nu s-a reîmprospătat coperta",
+  "Refresh Cover": "Actualizează coperta",
+  "Remove Blank Lines": "Elimină rândurile goale",
+  "Hide empty lines between paragraphs in this book.": "Ascunde rândurile goale dintre paragrafe în această carte.",
+  "Masonry": "Mozaic"
 }

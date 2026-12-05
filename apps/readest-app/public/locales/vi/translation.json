@@ -3,7 +3,6 @@
   "Mark as On hold": "Đánh dấu là tạm dừng",
   "(detected)": "(đã phát hiện)",
   "About Readest": "Về Readest",
-  "Add your notes here...": "Thêm ghi chú của bạn vào đây...",
   "Animation": "Hiệu ứng động",
   "Annotate": "Chú thích",
   "Apply": "Áp dụng",
@@ -1902,7 +1901,6 @@
   "Add Note": "Thêm ghi chú",
   "No Matching Annotations": "Không có chú thích phù hợp",
   "Reader": "Trình đọc",
-  "Search excerpts...": "Tìm trích dẫn...",
   "Copy Link": "Sao chép liên kết",
   "Copy link to text after selection": "Sao chép liên kết đến văn bản sau khi chọn",
   "Remaining Time": "Thời gian còn lại",
@@ -3029,5 +3027,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray đọc toàn bộ cuốn sách, kể cả phần tiết lộ nội dung.",
   "Spoiler-Free": "Không tiết lộ nội dung",
   "Separator": "Dấu phân cách",
-  "Book Language": "Ngôn ngữ của sách"
+  "Book Language": "Ngôn ngữ của sách",
+  "Failed to refresh cover": "Không thể làm mới ảnh bìa",
+  "Refresh Cover": "Làm mới ảnh bìa",
+  "Remove Blank Lines": "Xóa dòng trống",
+  "Hide empty lines between paragraphs in this book.": "Ẩn các dòng trống giữa các đoạn trong sách này.",
+  "Masonry": "Lưới so le"
 }

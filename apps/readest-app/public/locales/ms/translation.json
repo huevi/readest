@@ -239,7 +239,6 @@
   "Resize Notebook": "Ubah Saiz Buku Nota",
   "Excerpts": "Petikan",
   "Notes": "Nota",
-  "Add your notes here...": "Tambah nota anda di sini...",
   "{{number}} pages left in chapter": "<0>{{number}}</0><1> halaman lagi dalam bab</1>",
   "{{count}} pages left in chapter_other": "<0>{{count}}</0><1> halaman lagi dalam bab</1>",
   "{{number}} pages left in book": "<0>{{number}}</0><1> halaman lagi dalam buku</1>",
@@ -1902,7 +1901,6 @@
   "Add Note": "Tambah Nota",
   "No Matching Annotations": "Tiada anotasi sepadan",
   "Reader": "Paparan Bacaan",
-  "Search excerpts...": "Cari petikan...",
   "Copy Link": "Salin pautan",
   "Copy link to text after selection": "Salin pautan ke teks selepas pilihan",
   "Remaining Time": "Masa Berbaki",
@@ -3029,5 +3027,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray membaca seluruh buku, termasuk spoiler.",
   "Spoiler-Free": "Bebas spoiler",
   "Separator": "Pemisah",
-  "Book Language": "Bahasa buku"
+  "Book Language": "Bahasa buku",
+  "Failed to refresh cover": "Gagal memuat semula kulit",
+  "Refresh Cover": "Muat Semula Kulit",
+  "Remove Blank Lines": "Buang Baris Kosong",
+  "Hide empty lines between paragraphs in this book.": "Sembunyikan baris kosong antara perenggan dalam buku ini.",
+  "Masonry": "Masonry"
 }

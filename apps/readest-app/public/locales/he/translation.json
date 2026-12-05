@@ -443,7 +443,6 @@
   "Resize Notebook": "שנה גודל מחברת",
   "Excerpts": "קטעים (Excerpts)",
   "AI": "AI",
-  "Add your notes here...": "הוסף את ההערות שלך כאן...",
   "Page {{number}}": "דף {{number}}",
   "Previous Paragraph": "פסקה קודמת",
   "Loading": "טוען",
@@ -1992,7 +1991,6 @@
   "Add Note": "הוסף הערה",
   "No Matching Annotations": "אין הערות תואמות",
   "Reader": "מצב קריאה",
-  "Search excerpts...": "חפש קטעים...",
   "Copy Link": "העתק קישור",
   "Copy link to text after selection": "העתק קישור לטקסט לאחר הבחירה",
   "Remaining Time": "זמן נותר",
@@ -3191,5 +3189,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray קורא את כל הספר, כולל ספוילרים.",
   "Spoiler-Free": "ללא ספוילרים",
   "Separator": "מפריד",
-  "Book Language": "שפת הספר"
+  "Book Language": "שפת הספר",
+  "Failed to refresh cover": "רענון הכריכה נכשל",
+  "Refresh Cover": "רענון כריכה",
+  "Remove Blank Lines": "הסרת שורות ריקות",
+  "Hide empty lines between paragraphs in this book.": "הסתרת שורות ריקות בין פסקאות בספר זה.",
+  "Masonry": "פסיפס"
 }

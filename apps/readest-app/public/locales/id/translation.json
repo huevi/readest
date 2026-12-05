@@ -3,7 +3,6 @@
   "Mark as On hold": "Tandai sebagai Ditunda",
   "(detected)": "(terdeteksi)",
   "About Readest": "Tentang Readest",
-  "Add your notes here...": "Tambahkan catatan Anda di sini...",
   "Animation": "Animasi",
   "Annotate": "Anotasi",
   "Apply": "Terapkan",
@@ -1902,7 +1901,6 @@
   "Add Note": "Tambahkan Catatan",
   "No Matching Annotations": "Tidak ada anotasi yang cocok",
   "Reader": "Tampilan Baca",
-  "Search excerpts...": "Cari kutipan...",
   "Copy Link": "Salin tautan",
   "Copy link to text after selection": "Salin tautan ke teks setelah pemilihan",
   "Remaining Time": "Waktu Tersisa",
@@ -3029,5 +3027,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray membaca seluruh buku, termasuk spoiler.",
   "Spoiler-Free": "Bebas spoiler",
   "Separator": "Pemisah",
-  "Book Language": "Bahasa buku"
+  "Book Language": "Bahasa buku",
+  "Failed to refresh cover": "Gagal memperbarui sampul",
+  "Refresh Cover": "Perbarui Sampul",
+  "Remove Blank Lines": "Hapus Baris Kosong",
+  "Hide empty lines between paragraphs in this book.": "Sembunyikan baris kosong di antara paragraf dalam buku ini.",
+  "Masonry": "Masonry"
 }

@@ -3,7 +3,6 @@
   "Mark as On hold": "Marquer comme en pause",
   "(detected)": "(détecté)",
   "About Readest": "À propos de Readest",
-  "Add your notes here...": "Ajoutez vos notes ici...",
   "Animation": "Animation",
   "Annotate": "Annoter",
   "Apply": "Appliquer",
@@ -1992,7 +1991,6 @@
   "Add Note": "Ajouter une note",
   "No Matching Annotations": "Aucune annotation correspondante",
   "Reader": "Vue de lecture",
-  "Search excerpts...": "Rechercher des extraits...",
   "Copy Link": "Copier le lien",
   "Copy link to text after selection": "Copier le lien vers le texte après la sélection",
   "Remaining Time": "Temps restant",
@@ -3191,5 +3189,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray lit tout le livre, spoilers compris.",
   "Spoiler-Free": "Sans spoilers",
   "Separator": "Séparateur",
-  "Book Language": "Langue du livre"
+  "Book Language": "Langue du livre",
+  "Failed to refresh cover": "Échec du rafraîchissement de la couverture",
+  "Refresh Cover": "Rafraîchir la couverture",
+  "Remove Blank Lines": "Supprimer les lignes vides",
+  "Hide empty lines between paragraphs in this book.": "Masquer les lignes vides entre les paragraphes de ce livre.",
+  "Masonry": "Mosaïque"
 }

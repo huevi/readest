@@ -147,7 +147,6 @@
   "Notebook": "สมุดบันทึก",
   "Excerpts": "ข้อความที่เลือก",
   "Notes": "บันทึก",
-  "Add your notes here...": "เพิ่มบันทึกที่นี่...",
   "{{count}} pages left in chapter_other": "<1>เหลือ </1><0>{{count}}</0><1> หน้าในบท</1>",
   "Theme Mode": "โหมดธีม",
   "Invert Image In Dark Mode": "กลับสีรูปในโหมดมืด",
@@ -1902,7 +1901,6 @@
   "Add Note": "เพิ่มบันทึก",
   "No Matching Annotations": "ไม่พบคำอธิบายประกอบที่ตรงกัน",
   "Reader": "มุมมองการอ่าน",
-  "Search excerpts...": "ค้นหาข้อความที่เลือก...",
   "Copy Link": "คัดลอกลิงก์",
   "Copy link to text after selection": "คัดลอกลิงก์ไปยังข้อความหลังการเลือก",
   "Remaining Time": "เวลาที่เหลือ",
@@ -3029,5 +3027,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray อ่านทั้งเล่ม รวมถึงเนื้อหาที่เป็นสปอยล์",
   "Spoiler-Free": "ไม่สปอยล์",
   "Separator": "เส้นคั่น",
-  "Book Language": "ภาษาของหนังสือ"
+  "Book Language": "ภาษาของหนังสือ",
+  "Failed to refresh cover": "รีเฟรชปกล้มเหลว",
+  "Refresh Cover": "รีเฟรชปก",
+  "Remove Blank Lines": "ลบบรรทัดว่าง",
+  "Hide empty lines between paragraphs in this book.": "ซ่อนบรรทัดว่างระหว่างย่อหน้าในหนังสือเล่มนี้",
+  "Masonry": "โมเสก"
 }

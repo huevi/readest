@@ -546,7 +546,6 @@
   "Resize Notebook": "Redimensionar caderno",
   "Excerpts": "Trechos",
   "AI": "IA",
-  "Add your notes here...": "Adicione suas notas aqui...",
   "Page {{number}}": "Página {{number}}",
   "Previous Paragraph": "Parágrafo anterior",
   "Loading": "Carregando...",
@@ -1992,7 +1991,6 @@
   "Add Note": "Adicionar nota",
   "No Matching Annotations": "Nenhuma anotação correspondente",
   "Reader": "Vista de leitura",
-  "Search excerpts...": "Pesquisar trechos...",
   "Copy Link": "Copiar link",
   "Copy link to text after selection": "Copiar link para o texto após a seleção",
   "Remaining Time": "Tempo restante",
@@ -3191,5 +3189,10 @@
   "X-Ray reads the whole book, spoilers included.": "O X-Ray lê o livro inteiro, incluindo spoilers.",
   "Spoiler-Free": "Sem spoilers",
   "Separator": "Separador",
-  "Book Language": "Idioma do livro"
+  "Book Language": "Idioma do livro",
+  "Failed to refresh cover": "Falha ao atualizar a capa",
+  "Refresh Cover": "Atualizar capa",
+  "Remove Blank Lines": "Remover linhas em branco",
+  "Hide empty lines between paragraphs in this book.": "Oculta as linhas vazias entre parágrafos neste livro.",
+  "Masonry": "Mosaico"
 }

@@ -538,7 +538,7 @@ const TTSPlayerSheet = ({
           onClick={() => setView('main')}
           className='btn btn-ghost btn-circle z-10 flex h-8 min-h-8 w-8 hover:bg-transparent focus:outline-hidden'
         >
-          <MdArrowBackIosNew size={iconSize24 * 0.8} className='rtl:rotate-180' />
+          <MdArrowBackIosNew size={iconSize24 * 0.8} className='rtl:-scale-x-100' />
         </button>
         <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
           <span className='line-clamp-1 text-center font-bold'>
@@ -682,6 +682,7 @@ const TTSPlayerSheet = ({
               leaves it 328 px, so below 360 px the transport closes up instead
               of overhanging. The audiobook transport has room as it is. */}
           <div
+            data-testid='tts-transport-row'
             dir='ltr'
             className={clsx(
               'flex w-full items-center justify-between',
@@ -888,7 +889,7 @@ const TTSPlayerSheet = ({
               {premiumBadge && (
                 <span className='badge badge-sm badge-ghost shrink-0'>{premiumBadge}</span>
               )}
-              <MdChevronRight size={iconSize24} className='shrink-0 rtl:rotate-180' />
+              <MdChevronRight size={iconSize24} className='shrink-0 rtl:-scale-x-100' />
             </button>
           )}
         </div>

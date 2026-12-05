@@ -3,7 +3,6 @@
   "Mark as On hold": "होल्ड पर के रूप में चिह्नित करें",
   "(detected)": "(पता लगाया)",
   "About Readest": "Readest के बारे में",
-  "Add your notes here...": "अपनी टिप्पणियां यहां जोड़ें...",
   "Animation": "एनीमेशन",
   "Annotate": "टिप्पणी",
   "Apply": "लागू करें",
@@ -1947,7 +1946,6 @@
   "Add Note": "नोट जोड़ें",
   "No Matching Annotations": "कोई मेल खाती टिप्पणी नहीं",
   "Reader": "रीडर",
-  "Search excerpts...": "अंश खोजें...",
   "Copy Link": "लिंक कॉपी करें",
   "Copy link to text after selection": "चयन के बाद पाठ का लिंक कॉपी करें",
   "Remaining Time": "शेष समय",
@@ -3110,5 +3108,10 @@
   "X-Ray reads the whole book, spoilers included.": "X-Ray पूरी किताब पढ़ता है, स्पॉइलर सहित।",
   "Spoiler-Free": "स्पॉइलर-मुक्त",
   "Separator": "विभाजक",
-  "Book Language": "पुस्तक की भाषा"
+  "Book Language": "पुस्तक की भाषा",
+  "Failed to refresh cover": "कवर रिफ्रेश विफल",
+  "Refresh Cover": "कवर रिफ्रेश करें",
+  "Remove Blank Lines": "खाली पंक्तियाँ हटाएँ",
+  "Hide empty lines between paragraphs in this book.": "इस पुस्तक में अनुच्छेदों के बीच की खाली पंक्तियाँ छिपाएँ।",
+  "Masonry": "मेसनरी"
 }
