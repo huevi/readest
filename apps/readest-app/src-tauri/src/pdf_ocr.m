@@ -22,7 +22,7 @@ char *readest_recognize_pdf_image(const uint8_t *bytes, size_t size) {
 
         VNRecognizeTextRequest *request = [VNRecognizeTextRequest new];
         request.recognitionLevel = VNRequestTextRecognitionLevelFast;
-        if (@available(macOS 13.0, *)) request.automaticallyDetectsLanguage = YES;
+        if (@available(macOS 13.0, iOS 16.0, *)) request.automaticallyDetectsLanguage = YES;
         VNImageRequestHandler *handler = [[VNImageRequestHandler alloc] initWithCGImage:image options:@{}];
         BOOL ok = [handler performRequests:@[request] error:NULL];
         // A fast pass makes printed text selectable promptly. If it found
@@ -30,7 +30,7 @@ char *readest_recognize_pdf_image(const uint8_t *bytes, size_t size) {
         if (ok && request.results.count == 0) {
             request = [VNRecognizeTextRequest new];
             request.recognitionLevel = VNRequestTextRecognitionLevelAccurate;
-            if (@available(macOS 13.0, *)) request.automaticallyDetectsLanguage = YES;
+            if (@available(macOS 13.0, iOS 16.0, *)) request.automaticallyDetectsLanguage = YES;
             ok = [handler performRequests:@[request] error:NULL];
         }
         CGImageRelease(image);

@@ -60,6 +60,8 @@ mod media_proxy;
 mod mobi_parser;
 mod nightly_update;
 mod parser_common;
+#[cfg(any(target_os = "macos", target_os = "ios"))]
+mod pdf_ocr;
 mod pdf_parser;
 mod range_file;
 mod sentry_config;
@@ -701,8 +703,8 @@ pub fn run() {
             mobi_parser::extract_mobi_cover_full,
             pdf_parser::parse_pdf_metadata,
             pdf_parser::render_pdf_cover,
-            #[cfg(target_os = "macos")]
-            macos::pdf_ocr::recognize_pdf_image,
+            #[cfg(any(target_os = "macos", target_os = "ios"))]
+            pdf_ocr::recognize_pdf_image,
             #[cfg(target_os = "macos")]
             macos::safari_auth::auth_with_safari,
             #[cfg(target_os = "macos")]

@@ -109,6 +109,8 @@ targets:
         embed: true
         codeSign: true
       - sdk: CoreGraphics.framework
+      - sdk: ImageIO.framework
+      - sdk: Vision.framework
       - sdk: Metal.framework
       - sdk: MetalKit.framework
       - sdk: QuartzCore.framework

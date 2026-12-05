@@ -10,10 +10,10 @@ fn main() {
     if target_os == "windows" {
         build_windows_thumbnail();
     }
-    if target_os == "macos" {
-        println!("cargo:rerun-if-changed=src/macos/pdf_ocr.m");
+    if matches!(target_os.as_str(), "macos" | "ios") {
+        println!("cargo:rerun-if-changed=src/pdf_ocr.m");
         cc::Build::new()
-            .file("src/macos/pdf_ocr.m")
+            .file("src/pdf_ocr.m")
             .flag("-fobjc-arc")
             .compile("readest_pdf_ocr");
         for framework in ["CoreGraphics", "Foundation", "ImageIO", "Vision"] {

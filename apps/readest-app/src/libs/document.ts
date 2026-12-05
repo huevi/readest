@@ -690,7 +690,7 @@ export class DocumentLoader {
         await configurePDFWorker();
         const { makePDF } = await import('foliate-js/pdf.js');
         const pdf = await makePDF(this.file);
-        if (isTauri() && osType() === 'macos') {
+        if (isTauri() && ['ios', 'macos'].includes(osType())) {
           const { enablePdfLiveText } = await import('@/libs/pdfLiveText');
           // foliate-js fills in PDF sections after constructing the book object.
           enablePdfLiveText(pdf as unknown as Parameters<typeof enablePdfLiveText>[0]);

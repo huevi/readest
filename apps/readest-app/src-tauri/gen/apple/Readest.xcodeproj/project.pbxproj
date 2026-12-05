@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		290FEA01DA8D46A84F734E6E /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 466A82BDDE9A5EE345DC68F3 /* ImageIO.framework */; };
+		2BAE93CB3483A04914C739F0 /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA1DC6D2F9F3F9218EA0DC4D /* Vision.framework */; };
 		09CC5CA1145D579F4A35BA86 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EF6CC501CA70CA9BBEA6F3D9 /* WidgetKit.framework */; };
 		1792D73C771B1E81C35E6437 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 13DB566659AC0A0F741EBBBF /* Security.framework */; };
 		18653C7427FA61B643FB5927 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CE7112678AB90D73F62180F /* CarPlaySceneDelegate.swift */; };
@@ -71,6 +73,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		466A82BDDE9A5EE345DC68F3 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		7DE903F3A147393F9DC89547 /* pdf_ocr.rs */ = {isa = PBXFileReference; path = pdf_ocr.rs; sourceTree = "<group>"; };
+		AA1DC6D2F9F3F9218EA0DC4D /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
+		D47C7FFD3576C01FB75495D4 /* pdf_ocr.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = pdf_ocr.m; sourceTree = "<group>"; };
 		092369AA44558E8949D2757A /* mod.rs */ = {isa = PBXFileReference; path = mod.rs; sourceTree = "<group>"; };
 		0EB90B3B3C88D7C6ABEDF11E /* menu.rs */ = {isa = PBXFileReference; path = menu.rs; sourceTree = "<group>"; };
 		0F0D4492F8DDE94F4DC4854F /* safari_auth.rs */ = {isa = PBXFileReference; path = safari_auth.rs; sourceTree = "<group>"; };
@@ -142,6 +148,8 @@
 				44677EC36EA80A8D960F4EAA /* Sentry in Frameworks */,
 				4F33997845572B54DBBE431F /* libapp.a in Frameworks */,
 				A870FB123FF2CAFB98EDCD36 /* CoreGraphics.framework in Frameworks */,
+				290FEA01DA8D46A84F734E6E /* ImageIO.framework in Frameworks */,
+				2BAE93CB3483A04914C739F0 /* Vision.framework in Frameworks */,
 				7B3153C771891CB24D874FB8 /* Metal.framework in Frameworks */,
 				283677BE23AD394BECB28EBE /* MetalKit.framework in Frameworks */,
 				6CD28C6C81C7C367F51FCB70 /* QuartzCore.framework in Frameworks */,
@@ -331,6 +339,8 @@
 			children = (
 				F7F1EE1A41EFDFC53AA8AC46 /* CarPlay.framework */,
 				57535F4C21FEA405C0A45945 /* CoreGraphics.framework */,
+				466A82BDDE9A5EE345DC68F3 /* ImageIO.framework */,
+				AA1DC6D2F9F3F9218EA0DC4D /* Vision.framework */,
 				576303E7E1596790E0DEF8DC /* libapp.a */,
 				806FEDFF1D14FC258DA1A7A0 /* MediaPlayer.framework */,
 				1C29EFE86C85351F81C99F2A /* Metal.framework */,
@@ -356,6 +366,8 @@
 				AF314D0DE71EED6A946E0616 /* mobi_parser.rs */,
 				2D116E0618AF542C1A1D9593 /* nightly_update.rs */,
 				46E88042CAF3013F6107F17A /* parser_common.rs */,
+				D47C7FFD3576C01FB75495D4 /* pdf_ocr.m */,
+				7DE903F3A147393F9DC89547 /* pdf_ocr.rs */,
 				9B00698C6D8D59E6093819A0 /* range_file.rs */,
 				BF6CBF86E39770276E8FAFB4 /* sentry_config.rs */,
 				AA9882F143239C0055D58746 /* spawn_fresh_browser.rs */,
