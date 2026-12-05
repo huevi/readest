@@ -68,6 +68,8 @@ fn main() {
             "parse_pdf_metadata",
             "render_pdf_cover",
             "recognize_pdf_image",
+            "pocket_tts_available",
+            "synthesize_pocket_tts",
             "auth_with_safari",
             "start_apple_sign_in",
             "set_traffic_lights",

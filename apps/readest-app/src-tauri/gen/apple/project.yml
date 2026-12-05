@@ -108,6 +108,7 @@ targets:
       - target: ReadestWidget
         embed: true
         codeSign: true
+      - sdk: Accelerate.framework
       - sdk: CoreGraphics.framework
       - sdk: ImageIO.framework
       - sdk: Vision.framework

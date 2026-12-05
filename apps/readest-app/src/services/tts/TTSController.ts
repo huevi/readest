@@ -27,6 +27,7 @@ import { createBookTTSCacheStore } from './providers/bookCacheStore';
 import { CachingProvider } from './providers/cache';
 import { ReadestVoiceProvider } from './providers/readest';
 import { OpenAICompatibleSpeechProvider } from './providers/openaiCompatible';
+import { PocketTTSProvider } from './providers/pocket';
 import type { CustomTTSService } from '@/types/customTTS';
 import { getSignedInToken, isCustomTTSAllowed } from '@/utils/access';
 import { SectionTimeline, TimelineSentence } from './SectionTimeline';
@@ -310,6 +311,8 @@ export class TTSController extends EventTarget {
   // The user's own OpenAI-compatible services (premium, BYOK): like Readest
   // Voice, never the default engine, only chosen by picking one of its voices.
   ttsCustomClient: BufferedTTSClient;
+  #pocketClient: BufferedTTSClient | null = null;
+  #pocketVoices: TTSVoice[] = [];
   // Supplied by the reader (setCustomTTSServices) so the controller stays free
   // of store imports.
   #customTTSServices: () => CustomTTSService[] = () => [];
@@ -358,6 +361,14 @@ export class TTSController extends EventTarget {
       this,
       appService,
     );
+    if (appService?.isIOSApp) {
+      const pocket = new PocketTTSProvider();
+      this.#pocketClient = new BufferedTTSClient(
+        cacheStore ? new CachingProvider(pocket, cacheStore) : pocket,
+        this,
+        appService,
+      );
+    }
     // Android TextToSpeech, iOS AVSpeechSynthesizer, or Linux speech-dispatcher.
     if (appService?.isAndroidApp || appService?.isIOSApp || appService?.isLinuxApp) {
       this.ttsNativeClient = new NativeTTSClient(this);
@@ -602,6 +613,9 @@ export class TTSController extends EventTarget {
     // Results are still taken in priority order.
     const readestReady = withinEngineTimeout(this.ttsReadestClient.init(), false);
     const customReady = withinEngineTimeout(this.ttsCustomClient.init(), false);
+    const pocketReady = this.#pocketClient
+      ? withinEngineTimeout(this.#pocketClient.init(), false)
+      : false;
     const edgeReady = withinEngineTimeout(this.ttsEdgeClient.init(), false);
     const nativeReady = this.ttsNativeClient
       ? withinEngineTimeout(this.ttsNativeClient.init(), false)
@@ -625,6 +639,10 @@ export class TTSController extends EventTarget {
     const customOk = await customReady;
     if (customOk) {
       availableClients.push(this.ttsCustomClient);
+    }
+    if (this.#pocketClient && (await pocketReady)) {
+      availableClients.push(this.#pocketClient);
+      this.#pocketVoices = await this.#pocketClient.getAllVoices();
     }
     this.ttsClient = availableClients[0] || this.ttsWebClient;
     const preferredClientName = TTSUtils.getPreferredClient();
@@ -1163,6 +1181,7 @@ export class TTSController extends EventTarget {
   #downloadClient(): BufferedTTSClient {
     if (this.ttsClient === this.ttsReadestClient) return this.ttsReadestClient;
     if (this.ttsClient === this.ttsCustomClient) return this.ttsCustomClient;
+    if (this.#pocketClient && this.ttsClient === this.#pocketClient) return this.#pocketClient;
     return this.ttsEdgeClient;
   }
 
@@ -1378,6 +1397,7 @@ export class TTSController extends EventTarget {
     this.ttsEdgeClient.setSentenceGap(sec);
     this.ttsReadestClient.setSentenceGap(sec);
     this.ttsCustomClient.setSentenceGap(sec);
+    this.#pocketClient?.setSentenceGap(sec);
   }
 
   // Paragraph-to-paragraph gap of every synthesized voice, in wall-clock
@@ -1390,6 +1410,7 @@ export class TTSController extends EventTarget {
     this.ttsEdgeClient.setParagraphGap(sec);
     this.ttsReadestClient.setParagraphGap(sec);
     this.ttsCustomClient.setParagraphGap(sec);
+    this.#pocketClient?.setParagraphGap(sec);
   }
 
   // Abortable delay inserted before auto-advancing to the next paragraph.
@@ -2551,7 +2572,8 @@ export class TTSController extends EventTarget {
       );
     if (
       (this.ttsClient === this.ttsReadestClient && !speaks(this.ttsReadestVoices)) ||
-      (this.ttsClient === this.ttsCustomClient && !speaks(this.ttsCustomVoices))
+      (this.ttsClient === this.ttsCustomClient && !speaks(this.ttsCustomVoices)) ||
+      (this.ttsClient === this.#pocketClient && !speaks(this.#pocketVoices))
     ) {
       this.ttsClient = this.ttsEdgeClient.initialized ? this.ttsEdgeClient : this.ttsWebClient;
     }
@@ -2562,6 +2584,7 @@ export class TTSController extends EventTarget {
     if (this.ttsEdgeClient.initialized) this.ttsEdgeClient.setPrimaryLang(lang);
     if (this.ttsReadestClient.initialized) this.ttsReadestClient.setPrimaryLang(lang);
     if (this.ttsCustomClient.initialized) this.ttsCustomClient.setPrimaryLang(lang);
+    if (this.#pocketClient?.initialized) this.#pocketClient.setPrimaryLang(lang);
     if (this.ttsWebClient.initialized) this.ttsWebClient.setPrimaryLang(lang);
     if (this.ttsNativeClient?.initialized) this.ttsNativeClient?.setPrimaryLang(lang);
     if (this.ttsMediaOverlayClient.initialized) this.ttsMediaOverlayClient.setPrimaryLang(lang);
@@ -2605,8 +2628,12 @@ export class TTSController extends EventTarget {
       ? (await this.ttsCustomClient.getVoices(lang)).filter((group) => group.voices.length > 0)
       : [];
 
+    const pocketVoices = this.#pocketClient?.initialized
+      ? await this.#pocketClient.getVoices(lang)
+      : [];
     const voicesGroups = [
       ...narrationVoices,
+      ...pocketVoices,
       ...ttsCustomVoices,
       ...ttsReadestVoices,
       ...ttsEdgeVoices,
@@ -2657,7 +2684,13 @@ export class TTSController extends EventTarget {
     const useNativeTTS = !!this.ttsNativeVoices.find(
       (voice) => (voiceId === '' || voice.id === voiceId) && !voice.disabled,
     );
-    if (useCustomTTS) {
+    if (
+      this.#pocketClient?.initialized &&
+      this.#pocketVoices.some((voice) => voice.id === voiceId)
+    ) {
+      this.ttsClient = this.#pocketClient;
+      await this.ttsClient.setRate(this.ttsRate);
+    } else if (useCustomTTS) {
       this.ttsClient = this.ttsCustomClient;
       await this.ttsClient.setRate(this.ttsRate);
     } else if (useReadestTTS) {
@@ -3072,6 +3105,9 @@ export class TTSController extends EventTarget {
     }
     if (this.ttsCustomClient.initialized) {
       await this.ttsCustomClient.shutdown();
+    }
+    if (this.#pocketClient?.initialized) {
+      await this.#pocketClient.shutdown();
     }
     if (this.ttsNativeClient?.initialized) {
       await this.ttsNativeClient.shutdown();

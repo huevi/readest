@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E15248E04F2947BE8D507DB9 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 24A631E5B151482FB3F4BD88 /* Accelerate.framework */; };
 		290FEA01DA8D46A84F734E6E /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 466A82BDDE9A5EE345DC68F3 /* ImageIO.framework */; };
 		2BAE93CB3483A04914C739F0 /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA1DC6D2F9F3F9218EA0DC4D /* Vision.framework */; };
 		09CC5CA1145D579F4A35BA86 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EF6CC501CA70CA9BBEA6F3D9 /* WidgetKit.framework */; };
@@ -73,6 +74,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		24A631E5B151482FB3F4BD88 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		466A82BDDE9A5EE345DC68F3 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
 		7DE903F3A147393F9DC89547 /* pdf_ocr.rs */ = {isa = PBXFileReference; path = pdf_ocr.rs; sourceTree = "<group>"; };
 		AA1DC6D2F9F3F9218EA0DC4D /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
@@ -148,6 +150,7 @@
 				44677EC36EA80A8D960F4EAA /* Sentry in Frameworks */,
 				4F33997845572B54DBBE431F /* libapp.a in Frameworks */,
 				A870FB123FF2CAFB98EDCD36 /* CoreGraphics.framework in Frameworks */,
+				E15248E04F2947BE8D507DB9 /* Accelerate.framework in Frameworks */,
 				290FEA01DA8D46A84F734E6E /* ImageIO.framework in Frameworks */,
 				2BAE93CB3483A04914C739F0 /* Vision.framework in Frameworks */,
 				7B3153C771891CB24D874FB8 /* Metal.framework in Frameworks */,
@@ -339,6 +342,7 @@
 			children = (
 				F7F1EE1A41EFDFC53AA8AC46 /* CarPlay.framework */,
 				57535F4C21FEA405C0A45945 /* CoreGraphics.framework */,
+				24A631E5B151482FB3F4BD88 /* Accelerate.framework */,
 				466A82BDDE9A5EE345DC68F3 /* ImageIO.framework */,
 				AA1DC6D2F9F3F9218EA0DC4D /* Vision.framework */,
 				576303E7E1596790E0DEF8DC /* libapp.a */,

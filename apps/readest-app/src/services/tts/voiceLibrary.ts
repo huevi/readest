@@ -5,6 +5,7 @@ import {
   CUSTOM_TTS_PROVIDER_ID,
   OpenAICompatibleSpeechProvider,
 } from './providers/openaiCompatible';
+import { PocketTTSProvider } from './providers/pocket';
 import { ReadestVoiceProvider } from './providers/readest';
 import { MULTILINGUAL_LANG, type TTSVoice, type TTSVoicesGroup } from './types';
 import { groupProviderVoices as group } from './voiceGroups';
@@ -34,15 +35,17 @@ export const loadVoiceLibrary = async ({
   const edge = new EdgeSpeechProvider();
   const readest = new ReadestVoiceProvider();
   const custom = new OpenAICompatibleSpeechProvider(customServices, async () => customAllowed);
+  const pocket = new PocketTTSProvider();
   const web = new WebSpeechClient();
   const native =
     appService?.isAndroidApp || appService?.isIOSApp || appService?.isLinuxApp
       ? getNativeClient()
       : null;
-  const [edgeVoices, readestVoices, customVoices] = await Promise.all([
+  const [edgeVoices, readestVoices, customVoices, pocketVoices] = await Promise.all([
     edge.getAllVoices(),
     readest.getAllVoices().catch(() => [] as TTSVoice[]),
     custom.getAllVoices().catch(() => [] as TTSVoice[]),
+    appService?.isIOSApp ? pocket.getAllVoices() : [],
     web.init(),
     native && !native.initialized ? native.init().catch(() => false) : null,
   ]);
@@ -51,7 +54,7 @@ export const loadVoiceLibrary = async ({
     ...(native?.initialized ? await native.getAllVoices() : []),
   ];
   const languages = new Set(
-    [...customVoices, ...readestVoices, ...edgeVoices, ...systemVoices]
+    [...pocketVoices, ...customVoices, ...readestVoices, ...edgeVoices, ...systemVoices]
       .map((voice) => voice.lang.split('-')[0]!.toLowerCase())
       .filter((lang) => lang && lang !== MULTILINGUAL_LANG),
   );
@@ -59,6 +62,7 @@ export const loadVoiceLibrary = async ({
     languages: [...languages],
     getVoices: async (lang) =>
       [
+        ...group(pocket, pocket.id, pocketVoices, lang, false),
         ...group(custom, CUSTOM_TTS_PROVIDER_ID, customVoices, lang, false),
         ...group(readest, READEST_TTS_ENGINE, readestVoices, lang, false),
         ...group(edge, edge.id, edgeVoices, lang, false),

@@ -237,6 +237,8 @@
     "allow-parse-pdf-metadata",
     "allow-render-pdf-cover",
     "allow-recognize-pdf-image",
+    "allow-pocket-tts-available",
+    "allow-synthesize-pocket-tts",
     "allow-auth-with-safari",
     "allow-start-apple-sign-in",
     "allow-set-traffic-lights",

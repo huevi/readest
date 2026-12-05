@@ -8,6 +8,7 @@ import {
   CUSTOM_TTS_PROVIDER_ID,
   OpenAICompatibleSpeechProvider,
 } from './providers/openaiCompatible';
+import { PocketTTSProvider, POCKET_TTS_ENGINE } from './providers/pocket';
 import { fetchReadestVoicePreview } from './providers/readest';
 import { asTTSController, ttsSessionManager } from './TTSSessionManager';
 
@@ -204,6 +205,10 @@ export const playVoicePreview = async (
     data = await synthesizeEdge(preview);
   } else if (engine === READEST_TTS_ENGINE) {
     data = await fetchReadestVoicePreview({ text, voice: voiceId, lang }, signal);
+  } else if (engine === POCKET_TTS_ENGINE) {
+    data = (
+      await new PocketTTSProvider().synthesize({ lang, text, voice: voiceId, pitch: 1 }, signal)
+    ).audio;
   } else if (engine === CUSTOM_TTS_PROVIDER_ID) {
     const provider = new OpenAICompatibleSpeechProvider(customServices, async () => true);
     data = (await provider.synthesize({ lang, text, voice: voiceId, pitch: 1 }, signal)).audio;
