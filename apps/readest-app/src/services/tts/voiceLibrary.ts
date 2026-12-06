@@ -45,7 +45,7 @@ export const loadVoiceLibrary = async ({
     edge.getAllVoices(),
     readest.getAllVoices().catch(() => [] as TTSVoice[]),
     custom.getAllVoices().catch(() => [] as TTSVoice[]),
-    appService?.isIOSApp ? pocket.getAllVoices() : [],
+    appService?.isIOSApp || appService?.isMacOSApp ? pocket.getAllVoices() : [],
     web.init(),
     native && !native.initialized ? native.init().catch(() => false) : null,
   ]);

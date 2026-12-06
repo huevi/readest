@@ -63,7 +63,7 @@ mod parser_common;
 #[cfg(any(target_os = "macos", target_os = "ios"))]
 mod pdf_ocr;
 mod pdf_parser;
-#[cfg(target_os = "ios")]
+#[cfg(any(target_os = "macos", target_os = "ios"))]
 mod pocket_tts;
 mod range_file;
 mod sentry_config;
@@ -707,9 +707,9 @@ pub fn run() {
             pdf_parser::render_pdf_cover,
             #[cfg(any(target_os = "macos", target_os = "ios"))]
             pdf_ocr::recognize_pdf_image,
-            #[cfg(target_os = "ios")]
+            #[cfg(any(target_os = "macos", target_os = "ios"))]
             pocket_tts::pocket_tts_available,
-            #[cfg(target_os = "ios")]
+            #[cfg(any(target_os = "macos", target_os = "ios"))]
             pocket_tts::synthesize_pocket_tts,
             #[cfg(target_os = "macos")]
             macos::safari_auth::auth_with_safari,

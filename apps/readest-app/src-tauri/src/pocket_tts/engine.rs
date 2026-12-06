@@ -1,6 +1,7 @@
 // Inference for Kyutai's Pocket TTS English v4 checkpoint and built-in Alba
 // voice. The checkpoint and voice-cache layouts follow Pocket TTS v4.0.1.
 use anyhow::{bail, Context, Result};
+use pocket_rand::{rngs::StdRng, SeedableRng};
 use ptts::flow_lm::{FlowLMState, Rng, StepInput};
 use ptts::tok::Tok;
 use ptts::transformer::{LayerAttentionState, StreamingMHAState, StreamingTransformerState};
@@ -8,7 +9,6 @@ use ptts::tts_model::{
     prepare_text_prompt, split_into_best_sentences, TTSConfig, TTSModel, TTSState,
 };
 use ptts::Tokenizer;
-use rand::SeedableRng;
 use rand_distr::{Distribution, StandardNormal};
 use safetensors::{Dtype, SafeTensors};
 use std::{collections::HashMap, path::Path, sync::Arc};
@@ -16,7 +16,7 @@ use xn::{CpuDevice, Tensor, Unquantized};
 
 type Backend = Unquantized<f32, CpuDevice>;
 
-struct Noise(rand::rngs::StdRng);
+struct Noise(StdRng);
 
 impl Rng for Noise {
     fn sample(&mut self) -> f32 {
@@ -69,7 +69,7 @@ impl Engine {
             tokenizer,
             voice,
             voice_len,
-            rng: Noise(rand::rngs::StdRng::from_os_rng()),
+            rng: Noise(StdRng::from_os_rng()),
         })
     }
 

@@ -361,7 +361,7 @@ export class TTSController extends EventTarget {
       this,
       appService,
     );
-    if (appService?.isIOSApp) {
+    if (appService?.isIOSApp || appService?.isMacOSApp) {
       const pocket = new PocketTTSProvider();
       this.#pocketClient = new BufferedTTSClient(
         cacheStore ? new CachingProvider(pocket, cacheStore) : pocket,

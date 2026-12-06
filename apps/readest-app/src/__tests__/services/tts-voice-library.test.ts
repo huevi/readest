@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { invoke } from '@tauri-apps/api/core';
 import type { AppService } from '@/types/system';
 
 const nativeClient = vi.hoisted(() => ({
@@ -19,6 +20,7 @@ const nativeClient = vi.hoisted(() => ({
   ]),
 }));
 
+vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn() }));
 vi.mock('@/services/tts/voicePreview', () => ({
   READEST_TTS_ENGINE: 'readest-tts',
   getNativeClient: () => nativeClient,
@@ -64,6 +66,7 @@ describe('loadVoiceLibrary', () => {
   beforeEach(() => {
     nativeClient.initialized = false;
     vi.clearAllMocks();
+    vi.mocked(invoke).mockResolvedValue(false);
   });
 
   test.each([
@@ -81,5 +84,17 @@ describe('loadVoiceLibrary', () => {
     expect(nativeClient.init).not.toHaveBeenCalled();
     expect(library.languages).toEqual([]);
     expect(await library.getVoices('de')).toEqual([]);
+  });
+
+  test('offers Pocket TTS Alba on macOS when the model is installed', async () => {
+    vi.mocked(invoke).mockResolvedValue(true);
+    const library = await load({ isMacOSApp: true });
+    expect(library.languages).toContain('en');
+    expect(await library.getVoices('en')).toEqual([
+      expect.objectContaining({
+        engine: 'pocket-tts',
+        voices: [expect.objectContaining({ id: 'pocket-tts-alba', name: 'Alba' })],
+      }),
+    ]);
   });
 });
